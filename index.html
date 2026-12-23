@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>engelbrt</title>
+<meta name="claude:search" content="Link-in-bio page for the singer engelbrt, similar to a Linktree. Visitors open Instagram and YouTube, listen to releases, download them as MP3 and get in touch. Dark glass panels beside or below a sharp round portrait, with the same lakeside photo continuing softly blurred behind it.">
+<meta name="description" content="engelbrt, Sänger. Musik hören und als MP3 laden, Instagram, YouTube und Kontakt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16252b">
+<link rel="icon" href="assets/avatar.jpg">
+<style>
+:root{color-scheme:dark;--ink:#fff;--soft:#e3e9e6;--lens:#f39a26;--lake:#a9d9e4;--palm:#cfd77a;--bark:#2b1c12;
+  --glass:rgba(20,33,37,.6);--d:min(54vw,17rem);--cx:50%;--cy:calc(1.75rem + var(--d)/2);--spring:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#23424c;color:var(--ink);font:1rem/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+.scene{position:fixed;inset:-4rem;z-index:-2;background:url(assets/farben.jpg) 50% 25%/cover;filter:blur(24px)}
+/* Kreis und Hintergrund sind dasselbe Foto (666 x 1182). Der Kreis zeigt 330 px davon, Mittelpunkt 350/477.
+   Beide hängen an --d (Durchmesser), --cx und --cy, deshalb bleiben sie deckungsgleich. */
+.behind,.photo{position:absolute;left:var(--cx);top:var(--cy)}
+.behind{z-index:-1;width:calc(var(--d)*666/330);height:calc(var(--d)*1182/330);transform:translate(calc(-100%*350/666),calc(-100%*477/1182));
+  background:url(assets/hintergrund.jpg) 0 0/100% 100%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 var(--r,91%),transparent),linear-gradient(#000 68%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 var(--r,91%),transparent) intersect,linear-gradient(#000 68%,transparent)}
+.photo{width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 1.25rem 3.5rem rgba(15,25,28,.45)}
+main{width:min(100%,30rem);margin:auto;padding:calc(var(--d) + 3rem) 1rem 2rem;display:grid;gap:.875rem}
+section{position:relative;padding:1.125rem;border-radius:1.75rem;background:var(--glass);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:0 1.25rem 3rem rgba(15,25,28,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+section::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(255,255,255,.08) 35%,rgba(255,255,255,.05) 65%,rgba(255,255,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+h1,h2,p,ul{margin:0;padding:0}
+.me{text-align:center}
+
+h1{font-size:clamp(2.1rem,10vw,2.75rem);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+.me p{font-weight:500}h1+p{margin-top:.25rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem;margin-top:1.125rem}
+a,button{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.get,.play{transition:transform .35s var(--spring),filter .2s}
+.btn:active,.get:active,.play:active,.row:active{transform:scale(.96);transition-duration:.08s}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.125rem;border-radius:1rem;font-weight:650;color:var(--bark)}
+.ig{background:var(--lens)}.yt{background:var(--lake)}
+svg{width:1.375rem;height:1.375rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.full{fill:currentColor;stroke:none}
+h2{font-size:1.25rem;line-height:1.2;letter-spacing:-.015em;font-weight:680;margin-bottom:.375rem}
+ul{list-style:none}
+li+li{border-top:1px solid rgba(255,255,255,.16)}
+.song{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 .875rem;padding:.75rem 0}
+.play{width:3rem;height:3rem;border:0;border-radius:50%;background:#fff;color:var(--bark);display:grid;place-items:center;cursor:pointer}
+.away{grid-template-columns:minmax(0,1fr) auto}
+.name{font-weight:620;overflow-wrap:anywhere}.info{font-size:.875rem;letter-spacing:.005em;color:var(--soft)}
+.get{display:flex;align-items:center;gap:.375rem;min-height:2.75rem;padding:0 .875rem;border-radius:1.5rem;background:var(--palm);color:var(--bark);font-size:.9375rem;font-weight:650}
+.get svg{width:1.125rem;height:1.125rem}
+.seek{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .4s var(--spring),opacity .25s,visibility .25s}
+.seek>div{overflow:hidden;display:flex;align-items:center;gap:.75rem;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.on .seek{grid-template-rows:1fr;opacity:1;visibility:visible}
+input{flex:1;height:2.75rem;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lens) var(--p),rgba(255,255,255,.3) var(--p))}
+input::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--lens) var(--p),rgba(255,255,255,.3) var(--p))}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+.row{display:flex;align-items:center;gap:.875rem;min-height:3.5rem;font-weight:600;transition:transform .35s var(--spring)}
+.row svg:last-child{width:1.125rem;margin-left:auto;opacity:.75}
+.row span{overflow-wrap:anywhere}.row small{display:block;font-size:.875rem;font-weight:400;color:var(--soft)}
+footer{display:flex;justify-content:center;gap:.5rem;font-size:.875rem}
+footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .875rem;font-weight:550;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(hover:hover){.btn:hover,.get:hover,.play:hover{filter:brightness(1.08)}}
+@media(min-width:56rem){
+  :root{--d:min(36vw,72vh,40rem);--cx:23vw;--cy:50vh;--r:72%}
+  .behind,.photo{position:fixed}
+  .me{text-align:left}
+  main{width:auto;max-width:36rem;min-height:100vh;margin:0 auto 0 46vw;padding:2rem clamp(1.5rem,4vw,4rem);align-content:center}
+  h1{font-size:clamp(3.25rem,6vw,5rem)}h1+p{margin-top:.75rem}section{padding:1.5rem}
+}
+@media(min-width:80rem){main{margin-left:calc(46vw + (54vw - 36rem)/2)}}
+@media(prefers-reduced-motion:reduce){*{transition-property:opacity,filter!important}.btn:active,.get:active,.play:active,.row:active{transform:none;opacity:.75}}
+@media(prefers-reduced-transparency:reduce){section{background:#1b2c31;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){section{background:#101a1d}section::before{background:#fff}}
+</style>
+</head>
+<body>
+<div class="scene"></div>
+<div class="behind"></div>
+<img class="photo" src="assets/avatar.jpg" alt="Porträt von engelbrt mit orangefarbener Sonnenbrille">
+<main>
+  <section>
+    <div class="me">
+      <div><h1>engelbrt</h1><p>Sebastian Engelbert</p></div>
+    </div>
+    <div class="duo">
+      <a class="btn ig" id="ig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a>
+      <a class="btn yt" id="yt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path class="full" d="M10 9v6l5-3z"/></svg>YouTube</a>
+    </div>
+  </section>
+  <section><h2>Musik</h2><ul id="songs"></ul></section>
+  <section><h2>Kontakt</h2><ul id="contact"></ul></section>
+  <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+</main>
+<script src="inhalt.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const icon = (d, full) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${full ? 'class="full"' : ''} d="${d}"/></svg>`;
+  const PLAY = icon('M8 5v14l11-7z', 1), PAUSE = icon('M7 5h4v14H7zM13 5h4v14h-4z', 1), GO = icon('M9 5l7 7-7 7');
+  const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const { releases, email, nachricht, instagram, youtube } = INHALT;
+
+  $('ig').href = instagram;
+  $('yt').href = youtube;
+
+  // "datei" = MP3 auf dieser Seite, mit Player. "link" = Song liegt woanders (iCloud, YouTube), ohne Player.
+  $('songs').innerHTML = releases.map(r => r.link ? `<li class="song away">
+    <div><div class="name">${esc(r.titel)}</div><div class="info">${esc(r.info)}</div></div>
+    <a class="get" href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="${esc(r.titel)}: ${esc(r.knopf || 'MP3')}">${r.knopf ? '' : icon('M12 4v11M7 10.5l5 5 5-5M5 20h14')}${esc(r.knopf || 'MP3')}</a>
+  </li>` : `<li class="song">
+    <button class="play" aria-label="${esc(r.titel)} abspielen">${PLAY}</button>
+    <div><div class="name">${esc(r.titel)}</div><div class="info">${esc(r.info)}</div></div>
+    <a class="get" href="${esc(r.datei)}" download="engelbrt - ${esc(r.titel)}.mp3" aria-label="${esc(r.titel)} als MP3 laden">${icon('M12 4v11M7 10.5l5 5 5-5M5 20h14')}MP3</a>
+    <div class="seek"><div><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(r.titel)}"><span>0:00</span></div></div>
+  </li>`).join('') || '<li class="song"><div class="info" style="grid-column:1/-1">Der erste Release kommt bald.</div></li>';
+
+  $('contact').innerHTML = `<li><a class="row" href="${esc(nachricht)}" target="_blank" rel="noopener">${icon('M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.500z')}<span>Nachricht auf Instagram</span>${GO}</a></li>` +
+    (email ? `<li><a class="row" href="mailto:${esc(email)}">${icon('M3 6h18v12H3zM3.500 6.500L12 13l8.500-6.500')}<span>E-Mail<small>${esc(email)}</small></span>${GO}</a></li>` : '');
+
+  const audio = new Audio();
+  audio.preload = 'none';
+  const tracks = releases.filter(r => !r.link), items = tracks.length ? [...document.querySelectorAll('.song:not(.away)')] : [];
+  let now = -1;
+  const paint = () => items.forEach((li, i) => {
+    const playing = i === now && !audio.paused, b = li.querySelector('.play');
+    li.classList.toggle('on', i === now);
+    b.innerHTML = playing ? PAUSE : PLAY;
+    b.setAttribute('aria-label', `${tracks[i].titel} ${playing ? 'pausieren' : 'abspielen'}`);
+  });
+  const tick = () => {
+    if (now < 0) return;
+    const p = audio.duration ? audio.currentTime / audio.duration : 0, s = items[now].querySelector('input');
+    s.value = p * 1000;
+    s.style.setProperty('--p', p * 100 + '%');
+    items[now].querySelector('.seek span').textContent = time(audio.currentTime);
+  };
+  items.forEach((li, i) => {
+    li.querySelector('.play').addEventListener('click', () => {
+      if (now === i && !audio.paused) return audio.pause();
+      if (now !== i) { now = i; audio.src = tracks[i].datei; tick(); }
+      audio.play().catch(paint);
+    });
+    li.querySelector('input').addEventListener('input', e => {
+      if (audio.duration) { audio.currentTime = e.target.value / 1000 * audio.duration; tick(); }
+    });
+  });
+  for (const e of ['play', 'pause', 'ended']) audio.addEventListener(e, paint);
+  audio.addEventListener('timeupdate', tick);
+}
+</script>
+</body>
+</html>
