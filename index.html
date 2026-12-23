@@ -20,8 +20,8 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:#23424c;color:var(--
 .behind,.photo{position:absolute;left:var(--cx);top:var(--cy)}
 .behind{z-index:-1;width:calc(var(--d)*666/330);height:calc(var(--d)*1182/330);transform:translate(calc(-100%*350/666),calc(-100%*477/1182));
   background:url(assets/hintergrund.jpg) 0 0/100% 100%;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 var(--r,91%),transparent),linear-gradient(#000 68%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 9%,#000 var(--r,91%),transparent) intersect,linear-gradient(#000 68%,transparent)}
+  -webkit-mask:linear-gradient(90deg,transparent 1%,#000 9%,#000 var(--r,91%),transparent 98%) no-repeat,linear-gradient(#000 68%,transparent 98%) no-repeat;-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent 1%,#000 9%,#000 var(--r,91%),transparent 98%) no-repeat intersect,linear-gradient(#000 68%,transparent 98%) no-repeat}
 .photo{width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 1.25rem 3.5rem rgba(15,25,28,.45)}
 main{width:min(100%,30rem);margin:auto;padding:calc(var(--d) + 3rem) 1rem 2rem;display:grid;gap:.875rem}
 section{position:relative;padding:1.125rem;border-radius:1.75rem;background:var(--glass);
