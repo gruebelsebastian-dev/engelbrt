@@ -7,7 +7,7 @@
 <meta name="description" content="engelbrt, Sänger. Musik hören und als MP3 laden, Instagram, YouTube und Kontakt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#16252b">
-<link rel="icon" href="assets/avatar.jpg">
+<link rel="icon" href="assets/icon.jpg">
 <style>
 :root{color-scheme:dark;--ink:#fff;--soft:#e3e9e6;--lens:#f39a26;--lake:#a9d9e4;--palm:#cfd77a;--bark:#2b1c12;
   --glass:rgba(20,33,37,.6);--d:min(54vw,17rem);--cx:50%;--cy:calc(1.75rem + var(--d)/2);--spring:cubic-bezier(.2,.9,.25,1)}
@@ -19,7 +19,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:#23424c;color:var(--
    Beide hängen an --d (Durchmesser), --cx und --cy, deshalb bleiben sie deckungsgleich. */
 .behind,.photo{position:absolute;left:var(--cx);top:var(--cy)}
 .behind{z-index:-1;width:calc(var(--d)*666/330);height:calc(var(--d)*1182/330);transform:translate(calc(-100%*350/666),calc(-100%*477/1182));
-  background:url(assets/hintergrund.jpg) 0 0/100% 100%;
+  background:url(assets/hintergrund.jpg) 0 0/100% 100% no-repeat;clip-path:inset(0 1.5%);
   -webkit-mask:linear-gradient(90deg,transparent 1%,#000 9%,#000 var(--r,91%),transparent 98%) no-repeat,linear-gradient(#000 68%,transparent 98%) no-repeat;-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent 1%,#000 9%,#000 var(--r,91%),transparent 98%) no-repeat intersect,linear-gradient(#000 68%,transparent 98%) no-repeat}
 .photo{width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 1.25rem 3.5rem rgba(15,25,28,.45)}
@@ -83,7 +83,7 @@ footer a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .87
 <body>
 <div class="scene"></div>
 <div class="behind"></div>
-<img class="photo" src="assets/avatar.jpg" alt="Porträt von engelbrt mit orangefarbener Sonnenbrille">
+<img class="photo" src="assets/avatar.jpg?v=2" srcset="assets/avatar-klein.jpg 640w, assets/avatar.jpg?v=2 1280w" sizes="(min-width:56rem) min(36vw,72vh,40rem), min(54vw,17rem)" alt="Porträt von engelbrt mit orangefarbener Sonnenbrille">
 <main>
   <section>
     <div class="me">
