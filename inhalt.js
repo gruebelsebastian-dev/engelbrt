@@ -4,9 +4,9 @@
 //   { titel: "Songname", info: "Cover", link: "https://www.youtube.com/...", knopf: "Ansehen" },
 //   { titel: "Songname", info: "2027", datei: "musik/songname.mp3" },   liegt auf der Seite selbst, mit Player
 const INHALT = {
-  instagram: "https://www.instagram.com/sebastian.engelbrt/",
+  instagram: "https://www.instagram.com/engelbrt66/",
   youtube: "https://www.youtube.com/@engelbrt",
-  nachricht: "https://ig.me/m/sebastian.engelbrt",
+  nachricht: "https://ig.me/m/engelbrt66",
   email: "hello@engelbrt.de", // Weiterleitung bei IONOS
   releases: [],
 };
